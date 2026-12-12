@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>vb6dbg</AssemblyName>
+    <NoWarn>$(NoWarn);VSTHRD103</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Vb6Debugger.Core\Vb6Debugger.Core.csproj" />
+    <ProjectReference Include="..\Vb6Debugger.Symbols\Vb6Debugger.Symbols.csproj" />
+    <ProjectReference Include="..\Vb6Debugger.Runtime\Vb6Debugger.Runtime.csproj" />
+    <ProjectReference Include="..\Vb6Debugger.Dap\Vb6Debugger.Dap.csproj" />
+    <ProjectReference Include="..\Vb6Debugger.Mcp\Vb6Debugger.Mcp.csproj" />
+  </ItemGroup>
+
+</Project>

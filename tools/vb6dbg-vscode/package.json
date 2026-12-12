@@ -1,0 +1,589 @@
+{
+  "name": "vb6dbg",
+  "displayName": "VB6 COM+ Debugger (vb6dbg)",
+  "description": "Debug Visual Basic 6 COM+ components from VS Code, with or without AI. Set a breakpoint in a .cls or .bas file, press F5, call the component, and stop on the VB6 line with the call stack, Me, arguments, locals, arrays and watch decoded from live memory. Conditional, hit-count, function and logpoint breakpoints, Step Over/Into/Out, a non-stopping trace and a preflight (vb6dbg doctor). GitHub Copilot tools and an MCP server let an AI assistant set breakpoints, trigger the call and read values. VB6 only: components built in any other language (C++/ATL/MFC, VB.NET, Delphi) are rejected and never patched.",
+  "version": "1.0.0",
+  "publisher": "MarioCorp",
+  "icon": "images/icon.png",
+  "author": {
+    "name": "Marios Michailidis"
+  },
+  "license": "AGPL-3.0-only",
+  "engines": {
+    "vscode": "^1.101.0"
+  },
+  "categories": [
+    "Debuggers",
+    "AI"
+  ],
+  "keywords": [
+    "vb6",
+    "com+",
+    "dllhost",
+    "debugger",
+    "legacy",
+    "copilot"
+  ],
+  "activationEvents": [
+    "onDebug",
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "mcpServerDefinitionProviders": [
+      { "id": "vb6dbg.mcpServers", "label": "VB6 COM+ Debugger (vb6dbg)" }
+    ],
+    "languageModelTools": [
+      {
+        "name": "vb6_debug_status",
+        "tags": [
+          "debug",
+          "vb6",
+          "copilot"
+        ],
+        "toolReferenceName": "vb6DebugStatus",
+        "displayName": "VB6 Debug Status",
+        "modelDescription": "Read the full status of the active VB6 COM+ debug session: process, stop location, every breakpoint with its state, the journal and the loaded modules. stopSequence is the number of the current stop (use it as afterStopSequence); stopAgeSeconds says how long the process has been frozen; maxStopSeconds and autoContinued show the stop safety net. Pass summary:true for a shorter answer.",
+        "canBeReferencedInPrompt": false,
+        "inputSchema": {
+          "type": "object",
+          "properties": { "summary": { "type": "boolean", "description": "Shorter status: breakpoint counts and pending reasons, a trimmed journal, no module list." } }
+        }
+      },
+      {
+        "name": "vb6_debug_continue",
+        "tags": [
+          "debug",
+          "vb6",
+          "copilot"
+        ],
+        "toolReferenceName": "vb6DebugContinue",
+        "displayName": "Continue VB6 Debug Session",
+        "modelDescription": "Resume the active VB6 COM+ debug session after it has stopped at a breakpoint. The result carries the stopSequence that was resumed; wait for the next stop with afterStopSequence set to it.",
+        "canBeReferencedInPrompt": false,
+        "inputSchema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      {
+        "name": "vb6_debug_stop",
+        "tags": [
+          "debug",
+          "vb6",
+          "copilot"
+        ],
+        "toolReferenceName": "vb6DebugStop",
+        "displayName": "Stop VB6 Debug Session",
+        "modelDescription": "Stop and detach the active VB6 COM+ debug session.",
+        "canBeReferencedInPrompt": false,
+        "inputSchema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      {
+        "name": "vb6_debug_stack",
+        "tags": [
+          "debug",
+          "vb6",
+          "copilot"
+        ],
+        "toolReferenceName": "vb6DebugStack",
+        "displayName": "VB6 Debug Stack",
+        "modelDescription": "Read the stopped stack frames, source locations, RVAs, and the stop state of the active VB6 COM+ debug session.",
+        "canBeReferencedInPrompt": false,
+        "inputSchema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      {
+        "name": "vb6_debug_scopes",
+        "tags": [
+          "debug",
+          "vb6",
+          "copilot"
+        ],
+        "toolReferenceName": "vb6DebugScopes",
+        "displayName": "VB6 Debug Scopes",
+        "modelDescription": "List the Arguments, Locals, and Me scopes (with variable references) for a frame id from the stop snapshot (frames[].id) or vb6_debug_stack. Frame ids and variable references die when the target resumes.",
+        "canBeReferencedInPrompt": false,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "frameId": {
+              "type": "integer",
+              "description": "Frame id from vb6_debug_stack."
+            }
+          },
+          "required": [
+            "frameId"
+          ]
+        }
+      },
+      {
+        "name": "vb6_debug_variables",
+        "tags": [
+          "debug",
+          "vb6",
+          "copilot"
+        ],
+        "toolReferenceName": "vb6DebugVariables",
+        "displayName": "VB6 Debug Variables",
+        "modelDescription": "Read the decoded VB6 variables for a variablesReference returned by vb6_debug_scopes or by a snapshot (meVariablesReference, or a variable's own variablesReference). Objects and arrays expand: array elements come as children named (i) or (i, j), the first 100 elements.",
+        "canBeReferencedInPrompt": false,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "variablesReference": {
+              "type": "integer",
+              "description": "Variable reference from vb6_debug_scopes."
+            }
+          },
+          "required": [
+            "variablesReference"
+          ]
+        }
+      },
+      {
+        "name": "vb6_debug_evaluate",
+        "tags": [
+          "debug",
+          "vb6",
+          "copilot"
+        ],
+        "toolReferenceName": "vb6DebugEvaluate",
+        "displayName": "VB6 Debug Evaluate",
+        "modelDescription": "Evaluate a VB6 expression in a stopped frame: literals, parameters, locals, Me, Me.member, object.member, VB6 operators, array elements a(i) and a(i, j), and LBound(a[, n]) / UBound(a[, n]). Only the first 100 array elements are decoded; a subscript outside them is reported.",
+        "canBeReferencedInPrompt": false,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "expression": {
+              "type": "string",
+              "description": "VB6 expression to evaluate against the selected frame."
+            },
+            "frameId": {
+              "type": "integer",
+              "description": "Frame id from vb6_debug_stack."
+            }
+          },
+          "required": [
+            "expression",
+            "frameId"
+          ]
+        }
+      },
+      {
+        "name": "vb6_debug_start",
+        "tags": ["debug", "vb6", "copilot"],
+        "toolReferenceName": "vb6DebugStart",
+        "displayName": "Start VB6 COM+ Debug Session",
+        "modelDescription": "Attach the VB6 native debugger to a COM+ application's 32-bit dllhost.exe surrogate. Pass configurationName (a vb6dbg entry in launch.json) or comPlusApplication (plus optional component, symbolSearchPath, sourceFileMap). The session then waits for the application to activate; trigger the VB6 code path (a client call) after setting breakpoints, then use vb6_debug_wait_for_stop. Only VB6 components are supported.",
+        "canBeReferencedInPrompt": false,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "configurationName": { "type": "string", "description": "Name of an existing vb6dbg configuration in launch.json." },
+            "comPlusApplication": { "type": "string", "description": "COM+ application name, e.g. My COM+ Application." },
+            "applicationId": { "type": "string", "description": "COM+ application GUID (alternative to comPlusApplication)." },
+            "component": { "type": "string", "description": "Component DLL file name, e.g. Customer.dll. Optional: inferred from the first source breakpoint." },
+            "symbolSearchPath": { "type": "string", "description": "Semicolon-separated folders with the deployed DLLs and matching PDBs." },
+            "sourceFileMap": { "type": "object", "description": "Maps source roots recorded in the PDB to local roots." },
+            "timeoutSec": { "type": "number", "description": "Seconds to wait for the application to activate (default 120)." },
+            "arrayPreview": { "type": "string", "enum": ["bounds", "values"], "description": "How arrays are summarised in tool output: values (default: type, bounds and the first elements) or bounds (type and bounds only). The elements are always reachable as children." },
+            "maxStopSeconds": { "type": "integer", "description": "Safety net: continue automatically any stop older than this many seconds (1-3600). A stopped COM+ process blocks every client call, so a forgotten stop makes callers time out. Each automatic continue is listed in autoContinued (status)." }
+          }
+        }
+      },
+      {
+        "name": "vb6_debug_set_breakpoints",
+        "tags": ["debug", "vb6", "copilot"],
+        "toolReferenceName": "vb6DebugSetBreakpoints",
+        "displayName": "Set VB6 Breakpoints",
+        "modelDescription": "Add VB6 source-line breakpoints (file + 1-based lines) and/or function breakpoints (e.g. Customer::Update). Optional condition (a VB6 expression, e.g. Me.m_sCode = \"10000\"), hitCondition (e.g. \"3\", \">=5\", \"%2\") and logMessage (a logpoint: text with {expression} placeholders; the target does NOT stop, use vb6_debug_trace_read to read the output). Returns every breakpoint of the session (touchedOnly:true for just the ones this call touched): a line without code snaps forward to the next executable line of the same procedure (bindKind snapped, boundLine says where); a line outside any procedure, or one shared by several procedures, stays pending with a pendingReason. A condition that cannot be parsed is refused. A plain hit freezes the whole COM+ process until you continue or stop.",
+        "canBeReferencedInPrompt": false,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "file": { "type": "string", "description": "Absolute path of a .cls/.bas/.frm/.ctl source file." },
+            "lines": { "type": "array", "items": { "type": "integer" }, "description": "1-based line numbers in file." },
+            "functionNames": { "type": "array", "items": { "type": "string" }, "description": "Function breakpoints, qualified as Class::Member." },
+            "condition": { "type": "string", "description": "VB6 expression; the breakpoint only triggers when it is true." },
+            "hitCondition": { "type": "string", "description": "Hit count condition: N, ==N, >=N, >N, <=N, <N or %N." },
+            "logMessage": { "type": "string", "description": "Logpoint text with {expression} placeholders; makes the breakpoint non-stopping." },
+            "touchedOnly": { "type": "boolean", "description": "Return only the breakpoints this call touched instead of every breakpoint of the session." }
+          }
+        }
+      },
+      {
+        "name": "vb6_debug_clear_breakpoints",
+        "tags": ["debug", "vb6", "copilot"],
+        "toolReferenceName": "vb6DebugClearBreakpoints",
+        "displayName": "Clear VB6 Breakpoints",
+        "modelDescription": "Remove VB6 source breakpoints (for one file, or all VB6 files) and, when no file is given, all function breakpoints.",
+        "canBeReferencedInPrompt": false,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "file": { "type": "string", "description": "Absolute path; omit to clear all VB6 breakpoints." }
+          }
+        }
+      },
+      {
+        "name": "vb6_debug_wait_for_stop",
+        "tags": ["debug", "vb6", "copilot"],
+        "toolReferenceName": "vb6DebugWaitForStop",
+        "displayName": "Wait for VB6 Breakpoint Stop",
+        "modelDescription": "Block until the VB6 target stops at a breakpoint, the target exits, the component is rejected, or the timeout elapses (default 60s, max 300s). On a stop it returns a snapshot: stack, Me (all members), arguments, locals and module variables (variables of the project's standard modules, as Module.name) of the top frame, and its stopSequence (pass it as afterStopSequence to wait for the next stop). If a breakpoint condition could not be evaluated the stop says so in conditionError. Trigger the VB6 code path from a client before or while waiting. Always continue or stop afterwards: the whole COM+ process is frozen while stopped.",
+        "canBeReferencedInPrompt": false,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "timeoutSec": { "type": "number", "description": "Maximum seconds to wait." },
+            "afterStopSequence": { "type": "integer", "description": "Only report a stop newer than this stopSequence from vb6_debug_status." },
+            "maxFrames": { "type": "integer", "description": "Maximum stack frames in the snapshot (default 64)." },
+            "meMembers": { "type": "array", "items": { "type": "string" }, "description": "Return only these Me members (names, or 'prefix*'). Default: every member." },
+            "maxMembers": { "type": "integer", "description": "Return only the first N Me members (default: all of them). meMemberCount says how many exist." }
+          }
+        }
+      },
+      {
+        "name": "vb6_debug_snapshot",
+        "tags": ["debug", "vb6", "copilot"],
+        "toolReferenceName": "vb6DebugSnapshot",
+        "displayName": "VB6 Debug Snapshot",
+        "modelDescription": "One-call view of the stopped target: call stack, and Me (all members), arguments, locals and module variables (variables of the project's standard modules, as Module.name) of the top frame. stopAgeSeconds says how long the process has been frozen. Prefer this over separate stack/scopes/variables calls.",
+        "canBeReferencedInPrompt": false,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "maxFrames": { "type": "integer", "description": "Maximum stack frames (default 64)." },
+            "meMembers": { "type": "array", "items": { "type": "string" }, "description": "Return only these Me members (names, or 'prefix*'). Default: every member." },
+            "maxMembers": { "type": "integer", "description": "Return only the first N Me members (default: all of them). meMemberCount says how many exist." }
+          }
+        }
+      },
+      {
+        "name": "vb6_debug_step",
+        "tags": ["debug", "vb6", "copilot"],
+        "toolReferenceName": "vb6DebugStep",
+        "displayName": "Step VB6 Debug Session",
+        "modelDescription": "Source-level step of the stopped VB6 target (over, into, or out) using PDB line RVAs and the caller return address, returning a snapshot at the next stop.",
+        "canBeReferencedInPrompt": false,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "kind": { "type": "string", "enum": ["over", "into", "out"], "description": "Step kind." },
+            "maxFrames": { "type": "integer", "description": "Maximum stack frames in the snapshot (default 64)." },
+            "meMembers": { "type": "array", "items": { "type": "string" }, "description": "Return only these Me members (names, or 'prefix*'). Default: every member." },
+            "maxMembers": { "type": "integer", "description": "Return only the first N Me members (default: all of them). meMemberCount says how many exist." }
+          },
+          "required": ["kind"]
+        }
+      },
+      {
+        "name": "vb6_debug_doctor",
+        "tags": ["debug", "vb6", "copilot"],
+        "toolReferenceName": "vb6DebugDoctor",
+        "displayName": "VB6 Debug Preflight",
+        "modelDescription": "Read-only preflight BEFORE debugging: checks that a VB6 source file or component DLL can be debugged (source-to-DLL/PDB mapping, VB6 gate, PDB identity, native/no-optimization build settings from the .vbp, COM+ registration) and returns a verdict plus the exact next fix. Run this first when a breakpoint stays pending or no stop occurs. Needs no active debug session.",
+        "canBeReferencedInPrompt": false,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "sourceFile": { "type": "string", "description": "Absolute path of a VB6 .cls/.bas source file." },
+            "line": { "type": "integer", "description": "1-based line you intend to break on." },
+            "component": { "type": "string", "description": "Component DLL name, e.g. Customer.dll (inferred from sourceFile when omitted)." },
+            "symbolSearchPath": { "type": "string", "description": "Folders with the deployed DLLs and PDBs (defaults to the vb6dbg.symbolSearchPath setting)." },
+            "comPlusApplication": { "type": "string", "description": "COM+ application name to verify registration (defaults to the vb6dbg.comPlusApplication setting)." }
+          }
+        }
+      },
+      {
+        "name": "vb6_debug_trace",
+        "tags": ["debug", "vb6", "copilot"],
+        "toolReferenceName": "vb6DebugTrace",
+        "displayName": "Trace VB6 Values",
+        "modelDescription": "Non-stopping trace: records the values of VB6 expressions every time a source line runs, without freezing the COM+ process. Preferred over stopping breakpoints for observing behaviour. Read the recorded values with vb6_debug_trace_read after triggering the code path.",
+        "canBeReferencedInPrompt": false,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "file": { "type": "string", "description": "Absolute path of the VB6 source file." },
+            "lines": { "type": "array", "items": { "type": "integer" }, "description": "1-based lines to trace." },
+            "expressions": { "type": "array", "items": { "type": "string" }, "description": "VB6 expressions to record, e.g. [\"Me.m_lId\", \"sSql\"]." },
+            "condition": { "type": "string", "description": "Only record when this VB6 expression is true." },
+            "hitCondition": { "type": "string", "description": "Only record for matching hit counts, e.g. \">=3\"." },
+            "touchedOnly": { "type": "boolean", "description": "Return only the breakpoints this call touched instead of every breakpoint of the session." }
+          },
+          "required": ["file", "lines", "expressions"]
+        }
+      },
+      {
+        "name": "vb6_debug_trace_read",
+        "tags": ["debug", "vb6", "copilot"],
+        "toolReferenceName": "vb6DebugTraceRead",
+        "displayName": "Read VB6 Trace",
+        "modelDescription": "Read the values recorded by trace/logpoint breakpoints (up to the last 1000 entries). Pass afterSequence from the previous call's lastSequence to get only new entries.",
+        "canBeReferencedInPrompt": false,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "afterSequence": { "type": "integer", "description": "Only entries with a higher sequence number." },
+            "clear": { "type": "boolean", "description": "Clear the buffer after reading." }
+          }
+        }
+      },
+      {
+        "name": "vb6_debug_invoke",
+        "tags": ["debug", "vb6", "copilot"],
+        "toolReferenceName": "vb6DebugInvoke",
+        "displayName": "Invoke COM Method (32-bit)",
+        "modelDescription": "Trigger VB6 code by calling a method on a COM class from a 32-bit script host (CreateObject(progId).method(args)); use it to reach a breakpoint without a human. If the call is still running after waitSec (typically because it hit a breakpoint) it keeps running: poll vb6_debug_invoke_result. This executes real component code and may change data: only call methods the user asked for.",
+        "canBeReferencedInPrompt": false,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "progId": { "type": "string", "description": "COM ProgID, e.g. MyProject.Customer." },
+            "method": { "type": "string", "description": "Method or property name to call." },
+            "args": { "type": "array", "items": { "type": ["string", "number", "boolean"] }, "description": "Positional literal arguments." },
+            "returnsValue": { "type": "boolean", "description": "false when the method is a Sub (no return value). Default true." },
+            "properties": { "type": "object", "description": "Properties to set on the object before the call, e.g. {\"Code\": \"10000\"}." },
+            "waitSec": { "type": "number", "description": "Seconds to wait for completion before returning (default 5)." }
+          },
+          "required": ["progId", "method"]
+        }
+      },
+      {
+        "name": "vb6_debug_invoke_result",
+        "tags": ["debug", "vb6", "copilot"],
+        "toolReferenceName": "vb6DebugInvokeResult",
+        "displayName": "Read COM Invoke Result",
+        "modelDescription": "Read the outcome of a vb6_debug_invoke started earlier (running, or the returned value / COM error).",
+        "canBeReferencedInPrompt": false,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "invocationId": { "type": "integer", "description": "Id returned by vb6_debug_invoke." }
+          },
+          "required": ["invocationId"]
+        }
+      }
+    ],
+    "breakpoints": [
+      { "language": "vb6" },
+      { "language": "vb" },
+      { "language": "vba" }
+    ],
+    "configuration": {
+      "title": "VB6 COM+ Debugger",
+      "properties": {
+        "vb6dbg.comPlusApplication": {
+          "type": "string",
+          "default": "",
+          "description": "Default COM+ application name used when F5 starts without a launch.json entry."
+        },
+        "vb6dbg.maxStopSeconds": {
+          "type": "number",
+          "default": 0,
+          "description": "Safety net: continue automatically any breakpoint stop older than this many seconds (0 = off). A stopped COM+ process blocks every caller, so a forgotten stop makes clients time out. Each automatic continue is written to the Debug Console and listed in autoContinued of vb6/status."
+        },
+        "vb6dbg.arrayPreview": {
+          "type": "string",
+          "enum": ["values", "bounds"],
+          "default": "values",
+          "description": "How arrays are summarised in the Variables pane: values (type, bounds and the first elements) or bounds (type and bounds only). The elements are always available as children."
+        },
+        "vb6dbg.symbolSearchPath": {
+          "type": "string",
+          "default": "",
+          "description": "Default semicolon-separated folders holding the deployed component DLLs and matching PDBs."
+        },
+        "vb6dbg.timeoutSec": {
+          "type": "number",
+          "default": 600,
+          "description": "Default seconds to wait for the COM+ application to activate."
+        },
+        "vb6dbg.mcp.enable": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Offer the vb6dbg MCP server (`vb6dbg serve --mcp`) to VS Code. Off by default because the extension already registers the same operations as Copilot language-model tools, so enabling both lists every tool twice. The MCP server never offers `vb6_debug_invoke`."
+        }
+      }
+    },
+    "debuggers": [
+      {
+        "type": "vb6dbg",
+        "label": "VB6 COM+ (dllhost.exe)",
+        "languages": [
+          "vb6",
+          "vb",
+          "vba"
+        ],
+        "program": "./bin/vb6dbg.exe",
+        "args": [
+          "serve",
+          "--dap"
+        ],
+        "configurationAttributes": {
+          "launch": {
+            "properties": {
+              "component": {
+                "type": "string",
+                "description": "Name of one deployed VB6 COM+ component DLL, e.g. Customer.dll (optional for source-driven attach: it is inferred from the first source breakpoint)",
+                "pattern": ".*\\.dll$"
+              },
+              "comPlusApplication": {
+                "type": "string",
+                "description": "COM+ application name; activation is discovered by its AppID"
+              },
+              "applicationId": {
+                "type": "string",
+                "description": "COM+ application GUID; use this instead of comPlusApplication when preferred"
+              },
+              "timeoutSec": {
+                "type": "number",
+                "default": 600,
+                "description": "Seconds to keep polling for the dllhost.exe that hosts the component (it activates on demand). Default: the setting vb6dbg.timeoutSec (600)."
+              },
+              "symbolSearchPath": {
+                "type": "string",
+                "description": "Semicolon-separated directories containing the deployed component DLLs and matching PDBs."
+              },
+              "maxStopSeconds": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3600,
+                "description": "Safety net: continue automatically any breakpoint stop older than this many seconds. A stopped COM+ process blocks every caller. Each automatic continue is listed in the Debug Console and in autoContinued. Default: the setting vb6dbg.maxStopSeconds (0 = off)."
+              },
+              "arrayPreview": {
+                "type": "string",
+                "enum": ["values", "bounds"],
+                "default": "values",
+                "description": "How an array is summarised: values (type, bounds and the first elements) or bounds (type and bounds only). The elements are always available as children. Default: the setting vb6dbg.arrayPreview."
+              },
+              "sourceFileMap": {
+                "type": "object",
+                "description": "Maps source roots recorded in the PDB to local source roots"
+              }
+            }
+          },
+          "attach": {
+            "properties": {
+              "component": {
+                "type": "string",
+                "description": "Name of one deployed VB6 COM+ component DLL, e.g. Customer.dll",
+                "pattern": ".*\\.dll$"
+              },
+              "comPlusApplication": {
+                "type": "string",
+                "description": "COM+ application name; activation is discovered by its AppID"
+              },
+              "applicationId": {
+                "type": "string",
+                "description": "COM+ application GUID; use this instead of comPlusApplication when preferred"
+              },
+              "timeoutSec": {
+                "type": "number",
+                "default": 600,
+                "description": "Seconds to keep polling for the dllhost.exe that hosts the component (it activates on demand). Default: the setting vb6dbg.timeoutSec (600)."
+              },
+              "symbolSearchPath": {
+                "type": "string",
+                "description": "Semicolon-separated directories containing the deployed component DLLs and matching PDBs."
+              },
+              "maxStopSeconds": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3600,
+                "description": "Safety net: continue automatically any breakpoint stop older than this many seconds. A stopped COM+ process blocks every caller. Each automatic continue is listed in the Debug Console and in autoContinued. Default: the setting vb6dbg.maxStopSeconds (0 = off)."
+              },
+              "arrayPreview": {
+                "type": "string",
+                "enum": ["values", "bounds"],
+                "default": "values",
+                "description": "How an array is summarised: values (type, bounds and the first elements) or bounds (type and bounds only). The elements are always available as children. Default: the setting vb6dbg.arrayPreview."
+              },
+              "sourceFileMap": {
+                "type": "object",
+                "description": "Maps source roots recorded in the PDB to local source roots"
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "name": "VB6: attach to COM+ application (source-driven)",
+            "type": "vb6dbg",
+            "request": "attach",
+            "comPlusApplication": "My COM+ Application",
+            "symbolSearchPath": "${workspaceFolder}",
+            "timeoutSec": 600
+          }
+        ],
+        "configurationSnippets": [
+          {
+            "label": "VB6 COM+ Component (vb6dbg)",
+            "description": "Attach to one deployed VB6 COM+ component",
+            "body": {
+              "name": "Attach to component: ${1:Customer.dll}",
+              "type": "vb6dbg",
+              "request": "attach",
+              "comPlusApplication": "${2:My COM+ Application}",
+              "component": "${1:Customer.dll}",
+              "timeoutSec": 60
+            }
+          },
+          {
+            "label": "VB6 COM+ Application (vb6dbg)",
+            "description": "Attach to a COM+ application and select the component from a source breakpoint",
+            "body": {
+              "name": "Attach to COM+ application (source-driven)",
+              "type": "vb6dbg",
+              "request": "attach",
+              "comPlusApplication": "${1:My COM+ Application}",
+              "timeoutSec": 600
+            }
+          }
+        ],
+        "variables": {
+          "component": "VB6 component"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "id": "vb6",
+        "aliases": [
+          "Visual Basic 6",
+          "VB6"
+        ],
+        "extensions": [
+          ".bas",
+          ".frm",
+          ".cls",
+          ".ctl",
+          ".vbp",
+          ".vbg"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile && npm run build:runtime",
+    "compile": "tsc -p ./",
+    "build:runtime": "powershell -NoProfile -ExecutionPolicy Bypass -File ./build-runtime.ps1",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package --allow-missing-repository --no-rewrite-relative-links",
+    "deploy": "powershell -NoProfile -ExecutionPolicy Bypass -File ./deploy.ps1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.100.0",
+    "typescript": "^5.0.0",
+    "@vscode/vsce": "^2.21.0"
+  }
+}

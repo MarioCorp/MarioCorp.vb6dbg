@@ -1,0 +1,75 @@
+Third-Party Notices
+===================
+
+vb6dbg bundles or depends on the following third-party components. Each is
+licensed under its own terms, which are separate from the GNU Affero General
+Public License v3 (AGPLv3) that applies to vb6dbg itself (see LICENSE). This
+file reproduces the required copyright notices and license references.
+
+1. Microsoft Debug Interface Access (DIA) SDK runtime - msdia100.dll
+---------------------------------------------------------------------
+
+  Copyright (C) Microsoft Corporation.
+
+  msdia100.dll is the Visual Studio 2010-era Microsoft DIA SDK runtime. It is
+  a Microsoft proprietary binary and is NOT covered by AGPLv3. It is
+  redistributed here under the Microsoft Visual Studio license and
+  redistributable-code terms, which permit redistribution of the DIA DLL with
+  applications that use it. It is provided "as is" without warranty of any
+  kind, express or implied. Do not modify it; use it only as an unmodified
+  binary component through the documented DIA COM interfaces.
+
+  Source code for msdia100.dll is not available and is not part of the vb6dbg
+  Corresponding Source.
+
+2. .NET Foundation packages (MIT License)
+------------------------------------------
+
+  The following packages are redistributed with the vb6dbg runtime. They are
+  copyright (c) .NET Foundation and Contributors and are licensed under the
+  MIT license (text below).
+
+  - System.Text.Json 8.0.5
+  - Microsoft.Win32.Registry 5.0.0
+  - System.Composition 8.0.0
+
+3. Development-time packages (not shipped in the VSIX / runtime output)
+-------------------------------------------------------------------------
+
+  These packages are used only by the test projects and are not included in
+  any published artifact:
+
+  - Microsoft.NET.Test.Sdk 17.11.1 (MIT License)
+  - xunit 2.9.2 (Apache License 2.0)
+  - xunit.runner.visualstudio 2.8.2 (Apache License 2.0)
+
+4. Shared runtime provider (not bundled)
+------------------------------------------
+
+  The published vb6dbg.exe targets the Microsoft .NET 8 runtime
+  (Microsoft.NETCore.App), which is provided by the user's .NET installation
+  and is licensed by Microsoft under the .NET Library license terms. It is not
+  distributed with vb6dbg.
+
+MIT License
+-----------
+
+  Copyright (c) .NET Foundation and Contributors
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to
+  deal in the Software without restriction, including without limitation the
+  rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+  sell copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in
+  all copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+  FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+  DEALINGS IN THE SOFTWARE.

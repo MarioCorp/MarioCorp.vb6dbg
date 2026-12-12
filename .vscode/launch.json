@@ -1,0 +1,32 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "VB6: attach to the probe application",
+      "type": "vb6dbg",
+      "request": "attach",
+      "comPlusApplication": "VB6DBG_PROBE",
+      "component": "VB6DBGPROBE.dll",
+      "symbolSearchPath": "${workspaceFolder}/tests/probe/out",
+      "sourceFileMap": {
+        "C:\\Users\\<username>\\AppData\\Local\\Temp\\vb6dbgprobe-<id>": "${workspaceFolder}/tests/probe/src"
+      },
+      "timeoutSec": 600,
+      "maxStopSeconds": 300
+    },
+    {
+      "name": "vb6dbg: attach to a COM+ application (source-driven)",
+      "type": "vb6dbg",
+      "request": "attach",
+      "comPlusApplication": "My COM+ Application",
+      "timeoutSec": 600,
+      "symbolSearchPath": "C:\\path\\to\\deployed\\dlls-and-pdbs"
+    },
+    {
+      "name": "vb6dbg: preflight doctor for the open source file",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "${workspaceFolder}/src/Vb6Debugger.Cli/bin/Debug/net8.0/vb6dbg.exe doctor --source ${file} --symbols C:\\path\\to\\deployed\\dlls-and-pdbs"
+    }
+  ]
+}

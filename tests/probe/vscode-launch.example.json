@@ -1,0 +1,18 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "VB6: attach to the probe application",
+      "type": "vb6dbg",
+      "request": "attach",
+      "comPlusApplication": "VB6DBG_PROBE",
+      "component": "VB6DBGPROBE.dll",
+      "symbolSearchPath": "${workspaceFolder}/tests/probe/out",
+      "sourceFileMap": {
+        "<the PDB source folder printed by Build-Probe.ps1, also in out/VB6DBGPROBE.pdb-source-folder.txt>": "${workspaceFolder}/tests/probe/src"
+      },
+      "timeoutSec": 600,
+      "maxStopSeconds": 300
+    }
+  ]
+}

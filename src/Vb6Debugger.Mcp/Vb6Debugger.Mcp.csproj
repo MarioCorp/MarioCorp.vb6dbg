@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Vb6Debugger.Core\Vb6Debugger.Core.csproj" />
+    <ProjectReference Include="..\Vb6Debugger.Dap\Vb6Debugger.Dap.csproj" />
+    <ProjectReference Include="..\Vb6Debugger.Runtime\Vb6Debugger.Runtime.csproj" />
+    <ProjectReference Include="..\Vb6Debugger.Symbols\Vb6Debugger.Symbols.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Text.Json" Version="8.0.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Vb6Debugger.Mcp.Tests" />
+  </ItemGroup>
+
+</Project>

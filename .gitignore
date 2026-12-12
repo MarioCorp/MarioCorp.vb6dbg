@@ -1,0 +1,23 @@
+.vs/
+**/bin/
+**/obj/
+tools/vb6dbg-vscode/node_modules/
+tools/vb6dbg-vscode/out/
+tools/vb6dbg-vscode/bin-x86/
+*.vsix
+*.user
+*.suo
+/live-dap-values.log
+/*.txt
+/*.log
+/live-dap-complus-launch-*.log
+/live-dap-complus-verify.log
+/verify-line*.txt
+/apps-output.txt
+/node-dap-run-output.txt
+/node-dap-trace.log
+/live-dap-*.log
+# probe build output and live captures (generated)
+tests/probe/out/
+tests/probe/out-opt/
+tests/probe/capture/

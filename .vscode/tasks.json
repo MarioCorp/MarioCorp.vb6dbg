@@ -1,0 +1,35 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build vb6dbg (.NET)",
+      "command": "dotnet",
+      "args": [
+        "build",
+        "Vb6Debugger.sln",
+        "-c",
+        "Debug"
+      ],
+      "type": "process",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "build vb6dbg VS Code extension",
+      "command": "npm",
+      "args": [
+        "run",
+        "compile"
+      ],
+      "type": "shell",
+      "options": {
+        "cwd": "${workspaceFolder}/tools/vb6dbg-vscode"
+      },
+      "group": "build",
+      "problemMatcher": "$tsc"
+    }
+  ]
+}

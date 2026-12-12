@@ -1,0 +1,37 @@
+{
+ "probeSourceSha256": "6c89d93fe64a73fd863432003b73408f520c6d9ee2201b4aadbe50f3726fe8df",
+ "gaps": [
+  {
+   "name": "fill:m_dict",
+   "why": "Scripting.Dictionary (a library object, not VB6 runtime or component code): class name and contents are not decoded"
+  },
+  {
+   "name": "fill:m_dict.Count",
+   "why": "Scripting.Dictionary (a library object, not VB6 runtime or component code): class name and contents are not decoded"
+  },
+  {
+   "name": "fill:m_dict(a)",
+   "why": "Scripting.Dictionary (a library object, not VB6 runtime or component code): class name and contents are not decoded"
+  },
+  {
+   "name": "fill:m_dict(b)",
+   "why": "Scripting.Dictionary (a library object, not VB6 runtime or component code): class name and contents are not decoded"
+  },
+  {
+   "name": "fill:m_ev",
+   "why": "a WithEvents variable is not stored in the instance data (it lives in the event-sink structure); not located yet"
+  },
+  {
+   "name": "calc:sCount",
+   "why": "Static local: the PDB does not record its storage; shown in Locals with an explanatory note, value not available"
+  },
+  {
+   "name": "calc:sStr",
+   "why": "Static local: the PDB does not record its storage; shown in Locals with an explanatory note, value not available"
+  },
+  {
+   "name": "calc:sDbl",
+   "why": "Static local: the PDB does not record its storage; shown in Locals with an explanatory note, value not available"
+  }
+ ]
+}

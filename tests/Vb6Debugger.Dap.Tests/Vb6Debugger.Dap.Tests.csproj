@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Vb6Debugger.Core\Vb6Debugger.Core.csproj" />
+    <ProjectReference Include="..\..\src\Vb6Debugger.Dap\Vb6Debugger.Dap.csproj" />
+    <ProjectReference Include="..\..\src\Vb6Debugger.Runtime\Vb6Debugger.Runtime.csproj" />
+    <ProjectReference Include="..\..\src\Vb6Debugger.Cli\Vb6Debugger.Cli.csproj" ReferenceOutputAssembly="false" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+  <!-- Copy the framework-dependent CLI output into $(OutDir)\cli so the harness can
+       spawn vb6dbg.exe with the serve+dap+journal verb and no install step. -->
+  <Target Name="CopyVb6CliOutput" AfterTargets="Build">
+    <ItemGroup>
+      <Vb6CliFiles Include="$(MSBuildThisFileDirectory)..\..\src\Vb6Debugger.Cli\bin\$(Configuration)\net8.0\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(Vb6CliFiles)" DestinationFolder="$(OutDir)cli\%(RecursiveDir)" SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>

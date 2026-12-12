@@ -1,0 +1,45 @@
+{
+ "probeSourceSha256": "6c89d93fe64a73fd863432003b73408f520c6d9ee2201b4aadbe50f3726fe8df",
+ "gaps": [
+  {
+   "name": "fill:m_dict",
+   "why": "Scripting.Dictionary (a library object): class name and contents are not decoded"
+  },
+  {
+   "name": "fill:m_dict.Count",
+   "why": "Scripting.Dictionary (a library object): class name and contents are not decoded"
+  },
+  {
+   "name": "fill:m_dict(a)",
+   "why": "Scripting.Dictionary (a library object): class name and contents are not decoded"
+  },
+  {
+   "name": "fill:m_dict(b)",
+   "why": "Scripting.Dictionary (a library object): class name and contents are not decoded"
+  },
+  {
+   "name": "fill:m_ev",
+   "why": "a WithEvents variable is not stored in the instance data; not located yet"
+  },
+  {
+   "name": "fill:m_score",
+   "why": "OPTIMIZED BUILD: the final store of this member had not happened at the machine address the optimizer attributed to the marker line (inherent to optimized code; the snapshot carries buildWarning)"
+  },
+  {
+   "name": "calc:lEnum",
+   "why": "OPTIMIZED BUILD: the optimizer keeps this local outside the stack slot the PDB names (inherent to optimized code; the snapshot carries buildWarning)"
+  },
+  {
+   "name": "calc:sCount",
+   "why": "Static local: the PDB does not record its storage; shown in Locals with an explanatory note"
+  },
+  {
+   "name": "calc:sStr",
+   "why": "Static local: the PDB does not record its storage; shown in Locals with an explanatory note"
+  },
+  {
+   "name": "calc:sDbl",
+   "why": "Static local: the PDB does not record its storage; shown in Locals with an explanatory note"
+  }
+ ]
+}

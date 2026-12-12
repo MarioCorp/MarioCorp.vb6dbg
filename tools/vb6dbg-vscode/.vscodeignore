@@ -1,0 +1,14 @@
+.vscode/**
+node_modules/**
+bin-x86/**
+src/**
+*.ts
+*.map
+tsconfig.json
+deploy.ps1
+package-lock.json
+*.vsix
+# the DIA provider ships once, in bin/diag/dia (build-runtime.ps1 copies it there)
+diag/**
+# the screenshots are inlined into the packaged README (deploy.ps1); the PNG files stay in the repository for GitHub
+images/screenshot-*.png
