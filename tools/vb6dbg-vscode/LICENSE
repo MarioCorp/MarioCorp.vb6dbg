@@ -11,16 +11,13 @@ WITHOUT ANY WARRANTY; without even the implied warranty of
 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
 General Public License for more details.
 
-Source code (template - complete after public release)
+Source code
 ------------------------------------------------------
-
-[TO COMPLETE AFTER THE PUBLIC UPLOAD: replace this paragraph with the
-public repository URL. Until then, this Text is accepted.]
 
 The Complete Corresponding Source for this program is maintained in the
 vb6dbg repository at:
 
-    <PUBLIC-REPOSITORY-URL>
+    https://github.com/MarioCorp/MarioCorp.vb6dbg
 
 It may be obtained free of charge from that location, or by written
 request to the copyright holder at <ma.michailidis@gmail.com>. This

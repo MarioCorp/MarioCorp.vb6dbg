@@ -1,5 +1,7 @@
 # vb6dbg: a native debugger for VB6 COM+ components
 
+> **VB6 isn't dead. Sometimes it just needs a better debugger.**
+
 `vb6dbg` is a Visual Studio Code extension and Debug Adapter Protocol (DAP) server
 that debugs **Visual Basic 6 COM+ components** running inside a 32-bit `dllhost.exe`
 surrogate. It works with any VB6 COM+ application: nothing in it is specific to one
