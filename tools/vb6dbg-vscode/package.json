@@ -2,7 +2,7 @@
   "name": "vb6dbg",
   "displayName": "VB6 COM+ Debugger (vb6dbg)",
   "description": "Debug Visual Basic 6 COM+ components from VS Code, with or without AI. Set a breakpoint in a .cls or .bas file, press F5, call the component, and stop on the VB6 line with the call stack, Me, arguments, locals, arrays and watch decoded from live memory. Conditional, hit-count, function and logpoint breakpoints, Step Over/Into/Out, a non-stopping trace and a preflight (vb6dbg doctor). GitHub Copilot tools and an MCP server let an AI assistant set breakpoints, trigger the call and read values. VB6 only: components built in any other language (C++/ATL/MFC, VB.NET, Delphi) are rejected and never patched.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "MarioCorp",
   "icon": "images/icon.png",
   "author": {

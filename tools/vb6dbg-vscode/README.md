@@ -1,5 +1,7 @@
 # vb6dbg: a native debugger for VB6 COM+ components
 
+> **VB6 isn't dead. Sometimes it just needs a better debugger.**
+
 `vb6dbg` is a Visual Studio Code extension and Debug Adapter Protocol (DAP) server
 that debugs **Visual Basic 6 COM+ components** running inside a 32-bit `dllhost.exe`
 surrogate. It works with any VB6 COM+ application: nothing in it is specific to one
@@ -33,23 +35,23 @@ Recorded in VS Code on 2026-12-10 against the **probe**, a generic VB6 test comp
 
 **1. Stop on a line.** `Me (ProbeTypes)` with scalars, `Currency`, `Date`, `Decimal`, Variants of every subtype (`Empty`, `Null`, `Error 2042`, an object, `Nothing`), Enums (value 0 shows as `0`, not `Nothing`), and the Call Stack (`Fill`, called from `RunAll`).
 
-![Stop at a breakpoint: Me members and the Call Stack](images/screenshot-1-stop-me-call-stack.png)
+![Stop at a breakpoint: Me members and the Call Stack](https://github.com/MarioCorp/MarioCorp.vb6dbg/raw/main/tools/vb6dbg-vscode/images/screenshot-1-stop-me-call-stack.png)
 
 **2. Arrays, a Collection, objects.** One- to three-dimensional arrays with odd lower bounds, an array of user-defined Types, a `Collection` (the row says `(4 item(s))`; it expands to its items and keys), and objects whose class is found even when declared `As Object`.
 
-![Arrays, a Collection and objects under Me](images/screenshot-2-arrays-collection-objects.png)
+![Arrays, a Collection and objects under Me](https://github.com/MarioCorp/MarioCorp.vb6dbg/raw/main/tools/vb6dbg-vscode/images/screenshot-2-arrays-collection-objects.png)
 
 **3. Types, fixed-length strings and arguments.** User-defined `Type`s (also nested), `String * N`, fixed-size arrays, and the **Arguments** of the stopped procedure (`ByRef`, `ByVal`, `Optional`, an Enum, an object).
 
-![User-defined Types, fixed strings and the Arguments scope](images/screenshot-3-types-arguments.png)
+![User-defined Types, fixed strings and the Arguments scope](https://github.com/MarioCorp/MarioCorp.vb6dbg/raw/main/tools/vb6dbg-vscode/images/screenshot-3-types-arguments.png)
 
 **4. Locals and Module variables.** Every local, and the **Module variables** scope with the variables of the project's standard modules (usable in Watch and in conditions, for example `g_UserId = 5`). A `Static` local is listed with a note, because the PDB does not record where it lives.
 
-![Locals and the Module variables scope](images/screenshot-4-locals-module-variables.png)
+![Locals and the Module variables scope](https://github.com/MarioCorp/MarioCorp.vb6dbg/raw/main/tools/vb6dbg-vscode/images/screenshot-4-locals-module-variables.png)
 
 **5. Next to GitHub Copilot Chat.** The debug session and Copilot Chat (agent mode) work in the same window. In this recording Copilot is open and working beside the stopped session; to have Copilot read the stop through the vb6dbg tools, use the prompts in *Using it with GitHub Copilot* below.
 
-![The DAP session with Copilot Chat open beside it](images/screenshot-5-with-copilot-chat.png)
+![The DAP session with Copilot Chat open beside it](https://github.com/MarioCorp/MarioCorp.vb6dbg/raw/main/tools/vb6dbg-vscode/images/screenshot-5-with-copilot-chat.png)
 
 ### How accurate is it?
 

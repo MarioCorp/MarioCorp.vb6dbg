@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 (2026-12-12)
+Marketplace documentation update. The extension details now lead with the
+`VB6 isn't dead. Sometimes it just needs a better debugger.` tagline and keep the
+five working screenshots visible in the Marketplace README. No debugger behavior
+or runtime binaries changed in this release.
+
 ## 1.0.0 (2026-12-10)
 First stable release. **The engine is the one of 0.9.9** (no code change except the version); this release is the documentation and the proof that go with it.
 - **The extension page shows it working:** five screenshots recorded in VS Code against the probe component (stop with `Me` and the Call Stack; arrays, a Collection and objects; user-defined Types, fixed strings and Arguments; Locals and Module variables; the session next to Copilot Chat), an accuracy summary and a **Known limits** section. The same material is in the repository README.
