@@ -9,6 +9,14 @@
     "name": "Marios Michailidis"
   },
   "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MarioCorp/MarioCorp.vb6dbg.git"
+  },
+  "homepage": "https://github.com/MarioCorp/MarioCorp.vb6dbg",
+  "bugs": {
+    "url": "https://github.com/MarioCorp/MarioCorp.vb6dbg/issues"
+  },
   "engines": {
     "vscode": "^1.101.0"
   },
@@ -577,7 +585,7 @@
     "compile": "tsc -p ./",
     "build:runtime": "powershell -NoProfile -ExecutionPolicy Bypass -File ./build-runtime.ps1",
     "watch": "tsc -watch -p ./",
-    "package": "vsce package --allow-missing-repository --no-rewrite-relative-links",
+    "package": "vsce package --no-rewrite-relative-links",
     "deploy": "powershell -NoProfile -ExecutionPolicy Bypass -File ./deploy.ps1"
   },
   "devDependencies": {
